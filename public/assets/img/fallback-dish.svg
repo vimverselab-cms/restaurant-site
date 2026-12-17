@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Dastarkhan dish illustration">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#2a1b10"/>
+      <stop offset="1" stop-color="#110b07"/>
+    </radialGradient>
+    <radialGradient id="plate" cx="42%" cy="34%" r="70%">
+      <stop offset="0" stop-color="#3a2617"/>
+      <stop offset="1" stop-color="#1d120b"/>
+    </radialGradient>
+    <linearGradient id="rice" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3d59c"/>
+      <stop offset="1" stop-color="#c9954c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5d7a1"/>
+      <stop offset="1" stop-color="#c98d45"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+
+  <g opacity=".4" fill="none" stroke="#e9b872" stroke-width="1">
+    <circle cx="400" cy="290" r="215" stroke-dasharray="3 10"/>
+    <circle cx="400" cy="290" r="245" stroke-dasharray="2 16" opacity=".5"/>
+  </g>
+
+  <ellipse cx="400" cy="470" rx="220" ry="26" fill="#000" opacity=".45"/>
+  <circle cx="400" cy="290" r="180" fill="url(#plate)" stroke="#e9b872" stroke-opacity=".55" stroke-width="3"/>
+  <circle cx="400" cy="290" r="152" fill="none" stroke="#e9b872" stroke-opacity=".18"/>
+
+  <g>
+    <ellipse cx="400" cy="292" rx="118" ry="94" fill="url(#rice)" opacity=".92"/>
+    <g fill="#7a4a1f" opacity=".75">
+      <ellipse cx="350" cy="258" rx="26" ry="16" transform="rotate(-18 350 258)"/>
+      <ellipse cx="442" cy="272" rx="24" ry="15" transform="rotate(14 442 272)"/>
+      <ellipse cx="382" cy="332" rx="28" ry="16" transform="rotate(6 382 332)"/>
+      <ellipse cx="452" cy="330" rx="18" ry="11" transform="rotate(-9 452 330)"/>
+    </g>
+    <g fill="#a8622c" opacity=".9">
+      <circle cx="365" cy="300" r="9"/>
+      <circle cx="428" cy="240" r="7"/>
+      <circle cx="415" cy="352" r="8"/>
+      <circle cx="460" cy="300" r="6"/>
+    </g>
+    <g fill="#8ea56a">
+      <ellipse cx="340" cy="315" rx="10" ry="5" transform="rotate(24 340 315)"/>
+      <ellipse cx="430" cy="310" rx="9" ry="4" transform="rotate(-20 430 310)"/>
+      <ellipse cx="396" cy="238" rx="8" ry="4" transform="rotate(8 396 238)"/>
+    </g>
+  </g>
+
+  <g fill="none" stroke="url(#gold)" stroke-width="2" opacity=".8">
+    <path d="M250 170c18-26 48-40 78-38"/>
+    <path d="M550 420c-16 24-44 38-74 38"/>
+  </g>
+
+  <text x="400" y="530" text-anchor="middle" fill="#e9b872" fill-opacity=".85"
+        font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="7">DASTARKHAN</text>
+  <text x="400" y="556" text-anchor="middle" fill="#b5a08a" fill-opacity=".65"
+        font-family="Helvetica, Arial, sans-serif" font-size="10" letter-spacing="4">KITCHEN &amp; GRILL</text>
+</svg>

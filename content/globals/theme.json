@@ -1,0 +1,18 @@
+{
+  "colors": {
+    "primary": "#4f46e5",
+    "primaryContrast": "#ffffff",
+    "background": "#ffffff",
+    "surface": "#f6f7fb",
+    "surfaceAlt": "#eceef6",
+    "text": "#0c0806",
+    "muted": "#b5a08a",
+    "border": "rgba(233, 184, 114, 0.15)"
+  },
+  "fonts": {
+    "heading": "'Playfair Display', Georgia, 'Times New Roman', serif",
+    "body": "'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif"
+  },
+  "radius": "0.625rem",
+  "containerWidth": "72rem"
+}

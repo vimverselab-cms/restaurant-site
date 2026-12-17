@@ -1,0 +1,26 @@
+{
+  "title": "Dastarkhan — Kacchi biryani, charcoal kebabs & Bengali classics in Dhaka",
+  "description": "Dastarkhan is a Banani kitchen serving kacchi biryani, charcoal kebabs and Bengali classics. Order on WhatsApp for delivery across Dhaka, or book a table.",
+  "canonical": null,
+  "robots": {
+    "index": true,
+    "follow": true
+  },
+  "image": null,
+  "imageAlt": null,
+  "og": {
+    "title": null,
+    "description": null,
+    "type": "website"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": null,
+    "description": null
+  },
+  "schema": null,
+  "head": [
+    "<link rel=\"icon\" href=\"/assets/img/favicon.svg\">",
+    "<meta name=\"theme-color\" content=\"#0c0806\">"
+  ]
+}

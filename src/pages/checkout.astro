@@ -1,0 +1,278 @@
+---
+// Migrated from checkout.html. Texts, links and images live in content/data/checkout.json.
+import data from '../../content/data/checkout.json';
+import { createCms } from '../cms/attrs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const cms = createCms(data);
+---
+
+<BaseLayout
+  file="content/data/checkout.json"
+  theme={{
+    lang: "en",
+    htmlAttrs: {},
+    bodyAttrs: {"data-page":"checkout"},
+    styles: ["https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap","/assets/css/style.css","/theme-bridge.css"],
+  }}
+>
+  <Fragment slot="head">
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+    <script is:inline src="https://unpkg.com/lucide@latest"></script>
+  </Fragment>
+
+  <a {...cms.field('link1', 'link', { class: "skip-link" })}><span data-cms-text>{cms.text('link1.text')}</span></a>
+
+  <header class="co-header">
+    <div class="wrap co-header__inner">
+      <a class="brand" href="/" aria-label="Dastarkhan — back to the menu">
+        <span aria-hidden="true" data-config="brandInitials" {...cms.field('text1', 'text', { class: "brand__mark" })}>{cms.text('text1')}</span>
+        <span class="brand__text">
+          <span data-config="brandName" {...cms.field('text2', 'text', { class: "brand__name" })}>{cms.text('text2')}</span>
+          <span data-config="brandTagline" {...cms.field('text3', 'text', { class: "brand__tag" })}>{cms.text('text3')}</span>
+        </span>
+      </a>
+      <div class="co-header__aside">
+        <span class="co-secure"><i data-lucide="shield-check"></i> <span {...cms.field('text4', 'text')}>{cms.text('text4')}</span></span>
+        <a {...cms.field('link2', 'link', { class: "co-back" })}><i data-lucide="arrow-left"></i> <span data-cms-text>{cms.text('link2.text')}</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="checkout" id="checkout-main">
+    <div class="wrap">
+      <div class="checkout__head">
+        <div>
+          <p {...cms.field('text5', 'text', { class: "eyebrow" })}>{cms.text('text5')}</p>
+          <h1 {...cms.field('text6', 'text')}>{cms.text('text6')}</h1>
+          <p {...cms.field('text7', 'text')}>{cms.text('text7')}</p>
+        </div>
+        <div class="checkout__steps" role="group" aria-label="Checkout progress">
+          <span class="is-done"><i data-lucide="check"></i> <span {...cms.field('text8', 'text')}>{cms.text('text8')}</span> <em {...cms.field('text9', 'text')}>{cms.text('text9')}</em></span>
+          <span class="is-current"><span {...cms.field('text10', 'text')}>{cms.text('text10')}</span> <em {...cms.field('text11', 'text')}>{cms.text('text11')}</em></span>
+          <span><span {...cms.field('text12', 'text')}>{cms.text('text12')}</span> <em {...cms.field('text13', 'text')}>{cms.text('text13')}</em></span>
+        </div>
+      </div>
+
+      <noscript>
+        &lt;div class="checkout-empty"&gt;
+          &lt;h2&gt;JavaScript is needed&lt;/h2&gt;
+          &lt;p&gt;Please enable JavaScript to review your bag and send the order on WhatsApp.&lt;/p&gt;
+        &lt;/div&gt;
+      </noscript>
+
+      
+      <div class="checkout-empty" id="checkout-empty" hidden="">
+        <span class="checkout-empty__icon"><i data-lucide="shopping-bag"></i></span>
+        <h2 {...cms.field('text14', 'text')}>{cms.text('text14')}</h2>
+        <p {...cms.field('text15', 'text')}>{cms.text('text15')}</p>
+        <a {...cms.field('link3', 'link', { class: "btn btn--gold" })}><span data-cms-text>{cms.text('link3.text')}</span> <i data-lucide="arrow-right"></i></a>
+      </div>
+
+      <div class="checkout__layout" id="checkout-layout" hidden="">
+        <div class="checkout__main">
+          <form id="order-form" novalidate="">
+            <section class="panel">
+              <div class="panel__head">
+                <div>
+                  <h2 {...cms.field('text16', 'text')}>{cms.text('text16')}</h2>
+                  <p {...cms.field('text17', 'text')}>{cms.text('text17')}</p>
+                </div>
+                <span {...cms.field('text18', 'text', { class: "panel__step" })}>{cms.text('text18')}</span>
+              </div>
+
+              <div class="saved-address" id="saved-address" hidden="">
+                <span class="saved-address__left">
+                  <i data-lucide="bookmark-check"></i> <span {...cms.field('text19', 'text')}>{cms.text('text19')}</span> </span>
+                <span class="saved-address__actions">
+                  <button type="button" id="edit-address" {...cms.field('text20', 'text')}>{cms.text('text20')}</button>
+                  <button type="button" id="clear-address" {...cms.field('text21', 'text')}>{cms.text('text21')}</button>
+                </span>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="co-name" {...cms.field('text22', 'text')}>{cms.text('text22')}</label>
+                  <input id="co-name" name="name" type="text" autocomplete="name" placeholder="e.g. Nusrat Jahan" required="" />
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label for="co-phone" {...cms.field('text23', 'text')}>{cms.text('text23')}</label>
+                  <input id="co-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX" maxlength="11" required="" />
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label for="co-area" {...cms.field('text24', 'text')}>{cms.text('text24')}</label>
+                  <input id="co-area" name="area" type="text" list="area-options" autocomplete="address-level2" placeholder="e.g. Gulshan, Banani, Chattogram" required="" />
+                  <datalist id="area-options">
+                    <option value="Gulshan"></option>
+                    <option value="Banani"></option>
+                    <option value="Dhanmondi"></option>
+                    <option value="Mohammadpur"></option>
+                    <option value="Mirpur"></option>
+                    <option value="Uttara"></option>
+                    <option value="Bashundhara"></option>
+                    <option value="Baridhara"></option>
+                    <option value="Motijheel"></option>
+                    <option value="Old Dhaka"></option>
+                    <option value="Chattogram"></option>
+                    <option value="Sylhet"></option>
+                  </datalist>
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label for="co-landmark"><span {...cms.field('text25', 'text')}>{cms.text('text25')}</span> <span {...cms.field('text26', 'text', { class: "optional" })}>{cms.text('text26')}</span></label>
+                  <input id="co-landmark" name="landmark" type="text" placeholder="e.g. beside Agora, gate 2" />
+                  <span class="field__error"></span>
+                </div>
+                <div class="field field--full">
+                  <label for="co-address" {...cms.field('text27', 'text')}>{cms.text('text27')}</label>
+                  <textarea id="co-address" name="address" autocomplete="street-address" placeholder="House / flat, road, block, floor and any delivery instructions" required=""></textarea>
+                  <span class="field__error"></span>
+                </div>
+              </div>
+
+              <div class="delivery-zone">
+                <h3 {...cms.field('text28', 'text')}>{cms.text('text28')}</h3>
+                <p {...cms.field('text29', 'text')}>{cms.text('text29')}</p>
+
+                <fieldset class="zone-group">
+                  <legend {...cms.field('text30', 'text', { class: "sr-only" })}>{cms.text('text30')}</legend>
+                  <div class="zone-grid">
+                    <label class="zone">
+                      <input type="radio" name="zone" value="inside" checked="" />
+                      <span class="zone__inner">
+                        <span>
+                          <strong {...cms.field('text31', 'text')}>{cms.text('text31')}</strong>
+                          <span {...cms.field('text32', 'text')}>{cms.text('text32')}</span>
+                        </span>
+                        <span data-config-money="delivery.insideDhaka" {...cms.field('text33', 'text', { class: "zone__price" })}>{cms.text('text33')}</span>
+                      </span>
+                    </label>
+                    <label class="zone">
+                      <input type="radio" name="zone" value="outside" />
+                      <span class="zone__inner">
+                        <span>
+                          <strong {...cms.field('text34', 'text')}>{cms.text('text34')}</strong>
+                          <span {...cms.field('text35', 'text')}>{cms.text('text35')}</span>
+                        </span>
+                        <span data-config-money="delivery.outsideDhaka" {...cms.field('text36', 'text', { class: "zone__price" })}>{cms.text('text36')}</span>
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <p class="form-note">
+                  <i data-lucide="truck"></i> <span {...cms.field('text37', 'text')}>{cms.text('text37')}</span> </p>
+              </div>
+            </section>
+
+            <section class="panel" style="margin-top:16px">
+              <div class="panel__head">
+                <div>
+                  <h2 {...cms.field('text38', 'text')}>{cms.text('text38')}</h2>
+                  <p {...cms.field('text39', 'text')}>{cms.text('text39')}</p>
+                </div>
+                <span {...cms.field('text40', 'text', { class: "panel__step" })}>{cms.text('text40')}</span>
+              </div>
+              <div class="field">
+                <label for="co-note"><span {...cms.field('text41', 'text')}>{cms.text('text41')}</span> <span {...cms.field('text42', 'text', { class: "optional" })}>{cms.text('text42')}</span></label>
+                <textarea id="co-note" name="note" placeholder="e.g. less chilli on the bhuna, call when you reach the gate"></textarea>
+                <span class="field__error"></span>
+              </div>
+            </section>
+
+            <div class="co-actions">
+              <button type="submit" id="confirm-btn" disabled="" {...cms.field('text43', 'text', { class: "btn btn--wa btn--block" })}>{cms.text('text43')}</button>
+              <div class="min-order" id="min-order-note" hidden=""></div>
+              <p class="co-secure-note">
+                <i data-lucide="lock"></i> <span {...cms.field('text44', 'text')}>{cms.text('text44')}</span> </p>
+            </div>
+          </form>
+        </div>
+
+        <aside class="checkout__aside">
+          <div class="panel">
+            <div class="summary__head">
+              <h2 {...cms.field('text45', 'text')}>{cms.text('text45')}</h2>
+              <span class="summary__badge"><i data-lucide="flame"></i> <span {...cms.field('text46', 'text')}>{cms.text('text46')}</span></span>
+            </div>
+
+            <div class="summary-items" id="summary-items"></div>
+
+            <div class="summary__totals">
+              <div class="summary__row">
+                <span {...cms.field('text47', 'text')}>{cms.text('text47')}</span>
+                <strong id="sum-subtotal" {...cms.field('text48', 'text')}>{cms.text('text48')}</strong>
+              </div>
+              <div class="summary__row">
+                <span><span {...cms.field('text49', 'text')}>{cms.text('text49')}</span> <small id="sum-delivery-zone" {...cms.field('text50', 'text')}>{cms.text('text50')}</small></span>
+                <strong id="sum-delivery" {...cms.field('text51', 'text')}>{cms.text('text51')}</strong>
+              </div>
+              <div class="summary__row summary__row--total">
+                <span {...cms.field('text52', 'text')}>{cms.text('text52')}</span>
+                <strong id="sum-total" {...cms.field('text53', 'text')}>{cms.text('text53')}</strong>
+              </div>
+            </div>
+
+            <div class="summary__note">
+              <i data-lucide="info"></i>
+              <span {...cms.field('text54', 'text')}>{cms.text('text54')}</span>
+            </div>
+
+            <div class="summary__payments">
+              <span {...cms.field('text55', 'text', { class: "pay-chip" })}>{cms.text('text55')}</span>
+              <span {...cms.field('text56', 'text', { class: "pay-chip" })}>{cms.text('text56')}</span>
+              <span {...cms.field('text57', 'text', { class: "pay-chip" })}>{cms.text('text57')}</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      
+      <div class="success" id="checkout-success" hidden="">
+        <span class="success__icon"><i data-lucide="check"></i></span>
+        <h1 {...cms.field('text58', 'text')}>{cms.text('text58')}</h1>
+        <p {...cms.field('text59', 'text')}>{cms.text('text59')}</p>
+
+        <div class="success__ref"><span {...cms.field('text60', 'text')}>{cms.text('text60')}</span> <strong id="success-ref" {...cms.field('text61', 'text')}>{cms.text('text61')}</strong></div>
+
+        <div class="success__box">
+          <div class="success__row">
+            <span {...cms.field('text62', 'text')}>{cms.text('text62')}</span>
+            <strong id="success-address">—</strong>
+          </div>
+          <div class="success__row success__row--total">
+            <span {...cms.field('text63', 'text')}>{cms.text('text63')}</span>
+            <strong id="success-total" {...cms.field('text64', 'text')}>{cms.text('text64')}</strong>
+          </div>
+        </div>
+
+        <div class="success__actions">
+          <a {...cms.field('link4', 'link', { class: "btn btn--gold" })}><span data-cms-text>{cms.text('link4.text')}</span> <i data-lucide="arrow-right"></i></a>
+          <a id="success-wa" {...cms.field('link5', 'link', { class: "btn btn--ghost" })}> <span data-cms-text>{cms.text('link5.text')}</span> <i data-lucide="message-circle"></i>
+          </a>
+        </div>
+
+        <p {...cms.field('text65', 'text', { class: "success__fallback" })}>{cms.text('text65')}</p>
+      </div>
+    </div>
+  </main>
+
+  <aside class="floating-dock" aria-label="Quick actions and notifications">
+    <a class="wa-bubble" href="#" data-wa-message="Hi, I want to order food" aria-label="Order on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path></svg>
+      <span {...cms.field('text66', 'text', { class: "wa-bubble__tip" })}>{cms.text('text66')}</span>
+    </a>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  </aside>
+
+  <script is:inline src="/assets/js/config.js"></script>
+  <script is:inline src="/assets/js/menu.js"></script>
+  <script is:inline src="/assets/js/cart.js"></script>
+  <script is:inline src="/assets/js/checkout.js"></script>
+
+
+
+</BaseLayout>
